@@ -1,0 +1,237 @@
+@import 'tailwindcss' source('../');
+@plugin "@tailwindcss/typography";
+
+@plugin "tailwindcss-animate";
+
+@custom-variant dark (&:is(.dark *));
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  @apply m-0;
+  font-family: 'IBM Plex Sans', ui-sans-serif, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code,
+.font-mono {
+  font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+}
+
+.font-display {
+  font-family: 'Instrument Serif', ui-serif, Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+:root {
+  /* Paper, ink and a single "passing build" green */
+  --background: oklch(0.958 0.012 85);
+  --foreground: oklch(0.235 0.022 165);
+  --card: oklch(0.982 0.008 85);
+  --card-foreground: oklch(0.235 0.022 165);
+  --popover: oklch(0.982 0.008 85);
+  --popover-foreground: oklch(0.235 0.022 165);
+  --primary: oklch(0.235 0.022 165);
+  --primary-foreground: oklch(0.965 0.01 85);
+  --secondary: oklch(0.925 0.016 85);
+  --secondary-foreground: oklch(0.235 0.022 165);
+  --muted: oklch(0.925 0.016 85);
+  --muted-foreground: oklch(0.47 0.02 165);
+  --accent: oklch(0.56 0.115 155);
+  --accent-foreground: oklch(0.98 0.01 155);
+  --destructive: oklch(0.55 0.17 30);
+  --destructive-foreground: oklch(0.55 0.17 30);
+  --border: oklch(0.86 0.016 85);
+  --input: oklch(0.86 0.016 85);
+  --ring: oklch(0.56 0.115 155);
+  --ink: oklch(0.205 0.02 165);
+  --ink-2: oklch(0.255 0.022 165);
+  --ink-line: oklch(0.34 0.02 165);
+  --ink-text: oklch(0.88 0.015 120);
+  --ink-muted: oklch(0.65 0.02 150);
+  --signal: oklch(0.56 0.115 155);
+  --signal-bright: oklch(0.78 0.13 155);
+  --amber: oklch(0.8 0.12 80);
+  --radius: 0.5rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-line: var(--ink-line);
+  --color-ink-text: var(--ink-text);
+  --color-ink-muted: var(--ink-muted);
+  --color-signal: var(--signal);
+  --color-signal-bright: var(--signal-bright);
+  --color-amber: var(--amber);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+}
+
+/* ---------- atmosphere ---------- */
+.grain::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.grid-paper {
+  background-image:
+    linear-gradient(to right, oklch(0.235 0.022 165 / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, oklch(0.235 0.022 165 / 0.06) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 70% at 30% 30%, black 30%, transparent 75%);
+}
+
+/* ---------- motion ---------- */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes line-in {
+  from {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes pulse-dot {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 oklch(0.78 0.13 155 / 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 6px oklch(0.78 0.13 155 / 0);
+  }
+}
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+.rise {
+  animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.runner-line {
+  animation: line-in 0.45s ease-out both;
+}
+.pulse-dot {
+  animation: pulse-dot 1.8s ease-in-out infinite;
+}
+.caret {
+  animation: caret 1s steps(1) infinite;
+}
+
+.js-reveal .reveal {
+  transition:
+    opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.js-reveal .reveal:not(.is-visible) {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .rise,
+  .runner-line,
+  .pulse-dot,
+  .caret {
+    animation: none !important;
+  }
+  .js-reveal .reveal {
+    transition: none;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* ---------- role bullets rendered from Markdown ---------- */
+.role-prose ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.55rem;
+}
+.role-prose li {
+  position: relative;
+  padding-left: 1.4rem;
+  line-height: 1.6;
+}
+.role-prose li::before {
+  content: '';
+  position: absolute;
+  left: 0.15rem;
+  top: 0.62em;
+  width: 0.55rem;
+  height: 1px;
+  background: var(--signal);
+}
+
+@media print {
+  .no-print,
+  .grain::after {
+    display: none !important;
+  }
+  .js-reveal .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "name": "Raghavendran TU",
+  "headline": "Test Architect & Associate Manager",
+  "tagline": "Quality engineering leader for large-scale banking and payment systems.",
+  "summary": "I've spent 15+ years making banking software trustworthy — leading quality engineering, automation strategy and multi-platform testing for Barclays, NatWest, JPMC and Bank of America. Today I architect API and UI automation for healthcare payment systems, run releases end to end, and fold LLMs and custom agents into the test lifecycle so suites stay fast, current and cheap to maintain.",
+  "location": "Chennai, India",
+  "email": "raghavendran_tu@yahoo.co.in",
+  "resumeUrl": "/files/raghavendran-tu-resume.pdf",
+  "stats": [
+    { "value": "15+", "label": "years in quality engineering" },
+    { "value": "255", "label": "web services under daily test at NatWest" },
+    { "value": "100%", "label": "daily pass rate sustained across them" },
+    { "value": "50%", "label": "productivity gain from BYOD framework automation" }
+  ],
+  "focus": [
+    {
+      "title": "Quality architecture",
+      "body": "End-to-end API and UI automation across terminals, gateways, transaction brokers and reporting APIs — designed so regression and smoke suites run on every change."
+    },
+    {
+      "title": "AI-driven automation",
+      "body": "LLM integration, prompt engineering and custom agents that generate test data and keep large suites maintained without a standing army of scripters."
+    },
+    {
+      "title": "Release & delivery leadership",
+      "body": "Release management, defect and escalation ownership, PMO, SOWs and steering committees — the parts of quality that happen outside the IDE."
+    }
+  ],
+  "competencies": [
+    {
+      "area": "AI, LLM & emerging tech",
+      "skills": ["LLM integration", "Prompt engineering", "Agent creation", "AI workflows", "Copilot", "ChatGPT", "AI QA tooling"]
+    },
+    {
+      "area": "Automation & testing frameworks",
+      "skills": ["Selenium", "Selenium Grid", "Core Java", "REST Assured", "Hybrid frameworks", "SeeTest", "TestNG", "Cucumber (BDD)", "Ready API"]
+    },
+    {
+      "area": "CI/CD, tools & management",
+      "skills": ["Jenkins", "GitLab", "CircleCI", "Maven", "Git", "JIRA", "Confluence", "SharePoint", "Agile leadership"]
+    },
+    {
+      "area": "Domain & delivery leadership",
+      "skills": ["Banking domain SME", "Automation strategy", "Release management"]
+    }
+  ],
+  "certifications": [
+    { "name": "GH-300", "detail": "GitHub Copilot certification" },
+    { "name": "CCAR-F" },
+    { "name": "AB-731" },
+    { "name": "Certified ScrumMaster (CSM)", "detail": "Scrum Alliance" },
+    { "name": "ISTQB Foundation Level", "detail": "Software testing" }
+  ],
+  "education": [
+    { "name": "B.E. Computer Science & Engineering", "detail": "Jaya Engineering College" }
+  ],
+  "awards": [
+    { "name": "Accenture Celebrates Excellence Award", "detail": "Mar 2023" },
+    { "name": "Barclays Global Value Recognition Awards", "detail": "2015 & 2019" },
+    { "name": "Cognizant Best Tester & Best Team Awards", "detail": "Aug 2013" }
+  ]
+}
